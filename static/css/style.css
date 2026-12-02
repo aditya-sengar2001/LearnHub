@@ -1,0 +1,13 @@
+:root { --ink:#1d2a44; --accent:#0f766e; --soft:#f3f6f5; }
+body { background:var(--soft); color:var(--ink); font-family:"Segoe UI",system-ui,sans-serif; }
+.navbar { background:var(--ink); }
+.btn-accent { background:var(--accent); color:#fff; border:0; }
+.btn-accent:hover { background:#0b5f58; color:#fff; }
+.hero { background:var(--ink); color:#fff; padding:3rem 0; }
+.thumb { height:160px; background:linear-gradient(135deg,#0f766e,#1d2a44); object-fit:cover; width:100%; }
+.course-card { border:1px solid #d9e2e0; border-radius:8px; overflow:hidden; background:#fff; height:100%; }
+.price { font-weight:700; color:var(--accent); }
+.video-wrap { position:relative; padding-top:56.25%; background:#000; border-radius:8px; overflow:hidden; }
+.video-wrap iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.lesson-link.active { background:#e0f2ef; font-weight:600; }
+.progress-bar { background:var(--accent); }

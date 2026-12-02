@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero mb-4">
+  <div class="container">
+    <h1 class="fw-bold">Learn a skill, one lesson at a time</h1>
+    <p class="lead mb-4">Video courses with progress tracking, quizzes and simple payments.</p>
+    <form class="row g-2" method="get">
+      <div class="col-md-6"><input class="form-control" name="q" value="{{ q }}" placeholder="Search courses"></div>
+      <div class="col-md-3">
+        <select class="form-select" name="category">
+          <option value="">All categories</option>
+          {% for c in categories %}<option value="{{ c.slug }}" {% if c.slug == cat %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2"><button class="btn btn-accent w-100">Search</button></div>
+    </form>
+  </div>
+</section>
+<div class="container">
+  <div class="row g-4">
+    {% for c in courses %}
+    <div class="col-md-6 col-lg-4">
+      <a class="text-decoration-none text-reset" href="{% url 'course_detail' c.slug %}">
+        <div class="course-card">
+          {% if c.thumbnail_url %}<img class="thumb" src="{{ c.thumbnail_url }}" alt="">{% else %}<div class="thumb"></div>{% endif %}
+          <div class="p-3">
+            <div class="small text-muted">{{ c.category|default:"General" }} by {{ c.instructor|default:"LearnHub" }}</div>
+            <h5 class="mt-1">{{ c.title }}</h5>
+            <div class="price">{% if c.is_free %}Free{% else %}&#8377;{{ c.price|floatformat:0 }}{% endif %}</div>
+          </div>
+        </div>
+      </a>
+    </div>
+    {% empty %}
+    <p class="text-muted">No courses match your search. Try a different word or clear the category.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

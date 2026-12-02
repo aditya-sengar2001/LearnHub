@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width:520px">
+  <div class="course-card p-4">
+    <h4>Checkout</h4>
+    <p class="mb-1">{{ course.title }}</p>
+    <p class="price fs-4">&#8377;{{ course.price|floatformat:2 }}</p>
+
+    <form id="payform" method="post" action="{% url 'payment_verify' course.slug %}">{% csrf_token %}
+      <input type="hidden" name="razorpay_payment_id">
+      <input type="hidden" name="razorpay_order_id">
+      <input type="hidden" name="razorpay_signature">
+      {% if demo %}
+        <div class="alert alert-warning small">Demo mode: no Razorpay keys are set, so no real money is charged. Add keys in <code>.env</code> to go live.</div>
+        <button class="btn btn-accent w-100">Complete demo payment</button>
+      {% else %}
+        <button type="button" id="paybtn" class="btn btn-accent w-100">Pay with Razorpay</button>
+      {% endif %}
+    </form>
+  </div>
+</div>
+{% if not demo %}
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+  var f = document.getElementById("payform");
+  var rzp = new Razorpay({
+    key: "{{ key }}", amount: "{{ amount }}", currency: "INR", name: "LearnHub",
+    description: "{{ course.title|escapejs }}", order_id: "{{ order_id }}",
+    prefill: { name: "{{ user.get_username|escapejs }}", email: "{{ user.email|escapejs }}" },
+    handler: function (r) {
+      f.razorpay_payment_id.value = r.razorpay_payment_id;
+      f.razorpay_order_id.value = r.razorpay_order_id;
+      f.razorpay_signature.value = r.razorpay_signature;
+      f.submit();
+    }
+  });
+  document.getElementById("paybtn").onclick = function () { rzp.open(); };
+</script>
+{% endif %}
+{% endblock %}

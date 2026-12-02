@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}My learning{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h3 class="mb-3">My learning</h3>
+  {% for course, pct in rows %}
+  <div class="course-card p-3 mb-3 d-flex flex-wrap align-items-center gap-3">
+    <div class="flex-grow-1">
+      <h6 class="mb-1">{{ course.title }}</h6>
+      <div class="progress" style="height:8px"><div class="progress-bar" style="width:{{ pct }}%"></div></div>
+      <small class="text-muted">{{ pct }}% complete</small>
+    </div>
+    <a class="btn btn-accent" href="{% url 'learn' course.slug %}">{% if pct == 0 %}Start{% else %}Continue{% endif %}</a>
+    {% if course.quiz %}<a class="btn btn-outline-secondary" href="{% url 'quiz' course.slug %}">Quiz</a>{% endif %}
+  </div>
+  {% empty %}
+  <p class="text-muted">You haven't enrolled in anything yet. <a href="{% url 'home' %}">Browse courses</a> and pick your first one.</p>
+  {% endfor %}
+</div>
+{% endblock %}
